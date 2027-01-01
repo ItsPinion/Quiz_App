@@ -1,10 +1,10 @@
-type dataType = {
+export type Question = {
   question: string;
   options: string[];
   correct: string;
-}[];
+};
 
-export const apiDummyData: dataType = [
+export const apiDummyData: Question[] = [
   {
     question: "What is the capital of France?",
     options: ["Paris", "London", "Berlin", "Madrid"],

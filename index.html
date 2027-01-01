@@ -3,26 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple, interactive quiz app built with TypeScript and Vite."
+    />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <link rel="stylesheet" href="style.css" />
     <title>Quiz App</title>
   </head>
   <body>
-    <div id="app" class="hide">
-      <div id="question"></div>
-      <div id="answer">
-        <div class="option-row">
-          <button class="option "></button>
-          <button class="option "></button>
-        </div>
-        <div class="option-row">
-          <button class="option"></button>
-          <button class="option"></button>
-        </div>
-    <div id="next" class="">Next</div>
-
-      </div>
-    </div>
-    <div id="start">Start</div>
+    <main id="app" class="hide">
+      <h1 class="sr-only">Quiz App</h1>
+      <div id="question" aria-live="polite"></div>
+      <div id="answer" role="group" aria-label="Answer options"></div>
+      <button id="next" type="button" class="hide">Next</button>
+      <button id="restart" type="button" class="hide">Play again</button>
+    </main>
+    <button id="start" type="button">Start</button>
     <script type="module" src="script.ts"></script>
   </body>
 </html>
