@@ -1,3 +1,4 @@
+import "./style.css";
 import type { Question } from "./data";
 import {
   loadQuestions,
