@@ -1,7 +1,22 @@
-import { apiDummyData, type Question } from "./data";
+import type { Question } from "./data";
+import {
+  loadQuestions,
+  QUIZ_CATEGORIES,
+  type Difficulty,
+  type QuizSettings,
+} from "./api";
 import { formatScore, isCorrect, shuffle } from "./quiz";
 
+const setup = document.getElementById("setup") as HTMLElement;
 const app = document.getElementById("app") as HTMLElement;
+const amountSelect = document.getElementById("amount") as HTMLSelectElement;
+const categorySelect = document.getElementById(
+  "category"
+) as HTMLSelectElement;
+const difficultySelect = document.getElementById(
+  "difficulty"
+) as HTMLSelectElement;
+const statusElement = document.getElementById("status") as HTMLElement;
 const startButton = document.getElementById("start") as HTMLButtonElement;
 const questionElement = document.getElementById("question") as HTMLElement;
 const answerElement = document.getElementById("answer") as HTMLElement;
@@ -16,18 +31,87 @@ interface QuizState {
 }
 
 let state: QuizState | null = null;
+let loading = false;
 
-function startQuiz(): void {
-  // Shuffle a copy so the source data in `data.ts` is never mutated and the
-  // quiz can be restarted without reloading the page.
+function populateCategories(): void {
+  for (const category of QUIZ_CATEGORIES) {
+    const option = document.createElement("option");
+    option.value = String(category.id);
+    option.textContent = category.name;
+    categorySelect.appendChild(option);
+  }
+}
+
+function getSettings(): QuizSettings {
+  const difficultyValue = difficultySelect.value;
+  const difficulty: Difficulty | "" =
+    difficultyValue === "easy" ||
+    difficultyValue === "medium" ||
+    difficultyValue === "hard"
+      ? difficultyValue
+      : "";
+
+  return {
+    amount: Number(amountSelect.value) || 10,
+    category: Number(categorySelect.value) || 0,
+    difficulty,
+  };
+}
+
+function setStatus(message: string): void {
+  statusElement.textContent = message;
+}
+
+async function startQuiz(): Promise<void> {
+  if (loading) return;
+  loading = true;
+
+  const settings = getSettings();
+  setStatus("Loading questions from Open Trivia DB…");
+  startButton.disabled = true;
+  startButton.textContent = "Loading…";
+
+  try {
+    const { questions, source } = await loadQuestions(settings);
+    if (source === "fallback") {
+      setStatus(
+        "The questions API is unavailable right now, so built-in questions are being used."
+      );
+    } else {
+      setStatus("");
+    }
+    beginQuiz(questions);
+  } finally {
+    loading = false;
+    startButton.disabled = false;
+    startButton.textContent = "Start";
+  }
+}
+
+function showSetup(): void {
+  state = null;
+  app.classList.add("hide");
+  setup.classList.remove("hide");
+  setStatus("");
+  startButton.focus();
+}
+
+function beginQuiz(questions: Question[]): void {
+  if (questions.length === 0) {
+    setStatus("No questions are available for those settings. Try different options.");
+    return;
+  }
+
+  // Shuffle a copy so neither the API payload nor the source data in
+  // `data.ts` is mutated, and the quiz can be replayed without a reload.
   state = {
-    questions: shuffle(apiDummyData),
+    questions: shuffle(questions),
     index: 0,
     score: 0,
     answered: false,
   };
 
-  startButton.classList.add("hide");
+  setup.classList.add("hide");
   restartButton.classList.add("hide");
   app.classList.remove("hide");
   renderQuestion();
@@ -102,6 +186,9 @@ function endQuiz(): void {
   restartButton.focus();
 }
 
-startButton.addEventListener("click", startQuiz);
+populateCategories();
+startButton.addEventListener("click", () => {
+  void startQuiz();
+});
 nextButton.addEventListener("click", nextQuestion);
-restartButton.addEventListener("click", startQuiz);
+restartButton.addEventListener("click", showSetup);

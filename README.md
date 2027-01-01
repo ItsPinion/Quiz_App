@@ -93,6 +93,11 @@ npm run test:watch
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) file for details.
 
+Questions fetched from the Open Trivia DB API are not covered by the MIT
+license; they are provided under the
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license by
+Open Trivia DB contributors.
+
 ## Acknowledgments
 
 - Vite for providing a fast and efficient development environment.
