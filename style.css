@@ -12,7 +12,12 @@ body {
   padding: 1rem 0;
   background-color: #000;
   color: aliceblue;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
 }
 
 #app {
@@ -72,6 +77,17 @@ body {
   text-align: center;
 }
 
+#status:empty {
+  display: none;
+}
+
+#progress {
+  margin: 0;
+  color: #cfd8dc;
+  font-weight: 600;
+  text-align: center;
+}
+
 .attribution {
   margin: 0;
   color: #aaa;
@@ -95,6 +111,52 @@ body {
   border-radius: 10px;
   font-size: clamp(1.25rem, 4vw, 1.875rem);
   text-align: center;
+}
+
+#question:focus {
+  outline: none;
+}
+
+.review {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.review h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.review ol {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.review p {
+  margin: 0.25rem 0;
+}
+
+.review-question {
+  font-weight: 700;
+}
+
+.review-meta {
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+.review-correct {
+  color: #81c784;
+}
+
+.review-wrong {
+  color: #ef9a9a;
 }
 
 #answer {

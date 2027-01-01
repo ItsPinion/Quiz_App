@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { apiDummyData } from "./data";
+import { fallbackQuestions } from "./data";
 import { formatScore, isCorrect, shuffle } from "./quiz";
 
 describe("shuffle", () => {
@@ -26,12 +26,12 @@ describe("shuffle", () => {
 
 describe("isCorrect", () => {
   it("matches the question's correct option exactly", () => {
-    const question = apiDummyData[0];
+    const question = fallbackQuestions[0];
     expect(isCorrect(question, question.correct)).toBe(true);
   });
 
   it("rejects a wrong option", () => {
-    const question = apiDummyData[0];
+    const question = fallbackQuestions[0];
     const wrong = question.options.find((option) => option !== question.correct);
     expect(wrong).toBeDefined();
     expect(isCorrect(question, wrong!)).toBe(false);
@@ -48,9 +48,9 @@ describe("formatScore", () => {
 
 describe("quiz data", () => {
   it("contains 50 well-formed questions", () => {
-    expect(apiDummyData).toHaveLength(50);
+    expect(fallbackQuestions).toHaveLength(50);
 
-    for (const question of apiDummyData) {
+    for (const question of fallbackQuestions) {
       expect(question.question.length).toBeGreaterThan(0);
       expect(question.options).toHaveLength(4);
       expect(question.options).toContain(question.correct);
