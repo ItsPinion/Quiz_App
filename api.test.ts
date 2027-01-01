@@ -161,6 +161,7 @@ describe("fallback questions", () => {
     );
 
     expect(result.source).toBe("fallback");
+    expect(result.message).toBe("Could not reach Open Trivia DB.");
     expect(result.questions).toHaveLength(5);
   });
 

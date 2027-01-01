@@ -72,10 +72,10 @@ async function startQuiz(): Promise<void> {
   startButton.textContent = "Loading…";
 
   try {
-    const { questions, source } = await loadQuestions(settings);
+    const { questions, source, message } = await loadQuestions(settings);
     if (source === "fallback") {
       setStatus(
-        "The questions API is unavailable right now, so built-in questions are being used."
+        `${message ?? "Live questions could not be loaded."} Built-in questions are being used instead.`
       );
     } else {
       setStatus("");

@@ -178,6 +178,13 @@ export function getFallbackQuestions(amount: number): Question[] {
 
 export type QuestionSource = "api" | "fallback";
 
+export interface LoadQuestionsResult {
+  questions: Question[];
+  source: QuestionSource;
+  /** Human-readable reason live questions could not be used (fallback only). */
+  message?: string;
+}
+
 /**
  * Load questions for a quiz, falling back to the built-in questions in
  * `data.ts` whenever the API cannot provide them.
@@ -185,11 +192,18 @@ export type QuestionSource = "api" | "fallback";
 export async function loadQuestions(
   settings: QuizSettings,
   fetcher: typeof fetch = fetch
-): Promise<{ questions: Question[]; source: QuestionSource }> {
+): Promise<LoadQuestionsResult> {
   try {
     const questions = await fetchQuestionsFromApi(settings, fetcher);
     return { questions, source: "api" };
-  } catch {
-    return { questions: getFallbackQuestions(settings.amount), source: "fallback" };
+  } catch (error) {
+    return {
+      questions: getFallbackQuestions(settings.amount),
+      source: "fallback",
+      message:
+        error instanceof Error
+          ? error.message
+          : "Live questions could not be loaded.",
+    };
   }
 }

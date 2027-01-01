@@ -183,7 +183,7 @@ describe("quiz app", () => {
 
     await clickStart();
 
-    expect(statusText()).toContain("built-in questions are being used");
+    expect(statusText()).toContain("Built-in questions are being used");
     expect(optionButtons()).toHaveLength(4);
 
     for (let i = 0; i < 10; i++) {
