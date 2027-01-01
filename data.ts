@@ -1,10 +1,18 @@
-type dataType = {
+export type Question = {
   question: string;
   options: string[];
   correct: string;
-}[];
+  /** Present for API-sourced questions; built-in fallback questions omit it. */
+  category?: string;
+  /** Present for API-sourced questions; built-in fallback questions omit it. */
+  difficulty?: string;
+};
 
-export const apiDummyData: dataType = [
+/**
+ * General built-in questions used only when the Open Trivia DB API cannot be
+ * reached. They are intentionally not filtered by category/difficulty.
+ */
+export const fallbackQuestions: Question[] = [
   {
     question: "What is the capital of France?",
     options: ["Paris", "London", "Berlin", "Madrid"],
@@ -12,12 +20,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who wrote the novel '1984'?",
-    options: [
-      "George Orwell",
-      "Ernest Hemingway",
-      "Mark Twain",
-      "Charles Dickens",
-    ],
+    options: ["George Orwell", "Ernest Hemingway", "Mark Twain", "Charles Dickens"],
     correct: "George Orwell",
   },
   {
@@ -27,12 +30,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who painted the Mona Lisa?",
-    options: [
-      "Vincent Van Gogh",
-      "Pablo Picasso",
-      "Leonardo da Vinci",
-      "Claude Monet",
-    ],
+    options: ["Vincent Van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Claude Monet"],
     correct: "Leonardo da Vinci",
   },
   {
@@ -47,12 +45,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who discovered penicillin?",
-    options: [
-      "Marie Curie",
-      "Alexander Fleming",
-      "Isaac Newton",
-      "Albert Einstein",
-    ],
+    options: ["Marie Curie", "Alexander Fleming", "Isaac Newton", "Albert Einstein"],
     correct: "Alexander Fleming",
   },
   {
@@ -62,22 +55,12 @@ export const apiDummyData: dataType = [
   },
   {
     question: "What is the longest river in the world?",
-    options: [
-      "Amazon River",
-      "Nile River",
-      "Yangtze River",
-      "Mississippi River",
-    ],
+    options: ["Amazon River", "Nile River", "Yangtze River", "Mississippi River"],
     correct: "Nile River",
   },
   {
     question: "Who invented the telephone?",
-    options: [
-      "Alexander Graham Bell",
-      "Thomas Edison",
-      "Nikola Tesla",
-      "Guglielmo Marconi",
-    ],
+    options: ["Alexander Graham Bell", "Thomas Edison", "Nikola Tesla", "Guglielmo Marconi"],
     correct: "Alexander Graham Bell",
   },
   {
@@ -92,12 +75,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "What is the largest ocean in the world?",
-    options: [
-      "Atlantic Ocean",
-      "Indian Ocean",
-      "Arctic Ocean",
-      "Pacific Ocean",
-    ],
+    options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
     correct: "Pacific Ocean",
   },
   {
@@ -107,12 +85,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who was the first person to walk on the moon?",
-    options: [
-      "Neil Armstrong",
-      "Buzz Aldrin",
-      "Yuri Gagarin",
-      "Michael Collins",
-    ],
+    options: ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "Michael Collins"],
     correct: "Neil Armstrong",
   },
   {
@@ -122,12 +95,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who painted 'The Starry Night'?",
-    options: [
-      "Pablo Picasso",
-      "Vincent Van Gogh",
-      "Claude Monet",
-      "Leonardo da Vinci",
-    ],
+    options: ["Pablo Picasso", "Vincent Van Gogh", "Claude Monet", "Leonardo da Vinci"],
     correct: "Vincent Van Gogh",
   },
   {
@@ -142,12 +110,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who is the author of 'To Kill a Mockingbird'?",
-    options: [
-      "Harper Lee",
-      "J.D. Salinger",
-      "F. Scott Fitzgerald",
-      "Ernest Hemingway",
-    ],
+    options: ["Harper Lee", "J.D. Salinger", "F. Scott Fitzgerald", "Ernest Hemingway"],
     correct: "Harper Lee",
   },
   {
@@ -162,12 +125,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who is the author of 'The Great Gatsby'?",
-    options: [
-      "Ernest Hemingway",
-      "F. Scott Fitzgerald",
-      "John Steinbeck",
-      "Mark Twain",
-    ],
+    options: ["Ernest Hemingway", "F. Scott Fitzgerald", "John Steinbeck", "Mark Twain"],
     correct: "F. Scott Fitzgerald",
   },
   {
@@ -187,12 +145,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who is the author of 'Moby Dick'?",
-    options: [
-      "Herman Melville",
-      "Ernest Hemingway",
-      "Mark Twain",
-      "Charles Dickens",
-    ],
+    options: ["Herman Melville", "Ernest Hemingway", "Mark Twain", "Charles Dickens"],
     correct: "Herman Melville",
   },
   {
@@ -202,12 +155,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who invented the light bulb?",
-    options: [
-      "Thomas Edison",
-      "Alexander Graham Bell",
-      "Nikola Tesla",
-      "Albert Einstein",
-    ],
+    options: ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "Albert Einstein"],
     correct: "Thomas Edison",
   },
   {
@@ -217,22 +165,12 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who is the author of 'War and Peace'?",
-    options: [
-      "Leo Tolstoy",
-      "Fyodor Dostoevsky",
-      "Anton Chekhov",
-      "Vladimir Nabokov",
-    ],
+    options: ["Leo Tolstoy", "Fyodor Dostoevsky", "Anton Chekhov", "Vladimir Nabokov"],
     correct: "Leo Tolstoy",
   },
   {
     question: "What is the deepest ocean in the world?",
-    options: [
-      "Atlantic Ocean",
-      "Indian Ocean",
-      "Arctic Ocean",
-      "Pacific Ocean",
-    ],
+    options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
     correct: "Pacific Ocean",
   },
   {
@@ -242,12 +180,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who was the first woman to fly solo across the Atlantic Ocean?",
-    options: [
-      "Amelia Earhart",
-      "Sally Ride",
-      "Valentina Tereshkova",
-      "Eileen Collins",
-    ],
+    options: ["Amelia Earhart", "Sally Ride", "Valentina Tereshkova", "Eileen Collins"],
     correct: "Amelia Earhart",
   },
   {
@@ -257,12 +190,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who painted 'The Scream'?",
-    options: [
-      "Edvard Munch",
-      "Pablo Picasso",
-      "Vincent Van Gogh",
-      "Claude Monet",
-    ],
+    options: ["Edvard Munch", "Pablo Picasso", "Vincent Van Gogh", "Claude Monet"],
     correct: "Edvard Munch",
   },
   {
@@ -277,12 +205,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who is the author of 'The Catcher in the Rye'?",
-    options: [
-      "J.D. Salinger",
-      "F. Scott Fitzgerald",
-      "Ernest Hemingway",
-      "John Steinbeck",
-    ],
+    options: ["J.D. Salinger", "F. Scott Fitzgerald", "Ernest Hemingway", "John Steinbeck"],
     correct: "J.D. Salinger",
   },
   {
@@ -297,12 +220,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who is the author of 'The Old Man and the Sea'?",
-    options: [
-      "Ernest Hemingway",
-      "F. Scott Fitzgerald",
-      "John Steinbeck",
-      "Mark Twain",
-    ],
+    options: ["Ernest Hemingway", "F. Scott Fitzgerald", "John Steinbeck", "Mark Twain"],
     correct: "Ernest Hemingway",
   },
   {
@@ -317,12 +235,7 @@ export const apiDummyData: dataType = [
   },
   {
     question: "Who is the author of 'The Adventures of Huckleberry Finn'?",
-    options: [
-      "Mark Twain",
-      "Ernest Hemingway",
-      "F. Scott Fitzgerald",
-      "John Steinbeck",
-    ],
+    options: ["Mark Twain", "Ernest Hemingway", "F. Scott Fitzgerald", "John Steinbeck"],
     correct: "Mark Twain",
   },
   {
